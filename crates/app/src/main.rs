@@ -20,8 +20,7 @@ fn main() {
       cx.open_window(options, |window, cx| {
         let view = cx.new(|cx| WorkspaceView::new(window, cx));
         cx.new(|cx| Root::new(view, window, cx))
-      })
-      .expect("Failed to open window");
+      }).detach();
     })
     .detach();
   });
